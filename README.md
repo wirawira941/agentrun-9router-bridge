@@ -37,7 +37,7 @@ pkg install python
 cd agentrun-9router-bridge
 cat > .env << 'EOF'
 AGENTRUN_API_KEY=isi-key-agentrun-kamu
-AGENTRUN_AGENT_ID=w6ddef43eb4-muse-api-test
+AGENTRUN_AGENT_ID=w6ddef43eb4-riset-rilis-codex
 EOF
 bash start-termux.sh
 ```
@@ -51,7 +51,7 @@ Cek cepat:
 curl http://127.0.0.1:20200/v1/models
 curl -X POST http://127.0.0.1:20200/v1/chat/completions \
   -H "Content-Type: application/json" \
-  -d '{"model":"w6ddef43eb4-muse-api-test","messages":[{"role":"user","content":"Halo, jawab singkat."}]}'
+  -d '{"model":"w6ddef43eb4-riset-rilis-codex","messages":[{"role":"user","content":"Halo, jawab singkat."}]}'
 ```
 
 ## 2. Daftarkan di dashboard 9Router
@@ -62,9 +62,9 @@ curl -X POST http://127.0.0.1:20200/v1/chat/completions \
    API Type = Chat Completions -> **Create**
 4. Klik kartu AgentRun -> **Add API Key**: API key isi bebas (bridge default
    tidak memeriksa key masuk; lihat `BRIDGE_API_KEY` di bawah bila mau dikunci),
-   Default Model `w6ddef43eb4-muse-api-test`
+   Default Model `w6ddef43eb4-riset-rilis-codex`
 5. Save. Dari client mana pun yang menunjuk ke 9Router, modelnya jadi
-   `agentrun/w6ddef43eb4-muse-api-test`
+   `agentrun/w6ddef43eb4-riset-rilis-codex`
 
 ## 3. Pengaturan (environment variable)
 
@@ -79,6 +79,11 @@ curl -X POST http://127.0.0.1:20200/v1/chat/completions \
 | `BRIDGE_API_KEY` | - | Bila diisi, request masuk wajib `Authorization: Bearer <nilai ini>`. Pakai nilai yang sama di koneksi 9Router |
 
 ## Catatan penting
+
+- **Agent default sekarang `w6ddef43eb4-riset-rilis-codex`** (harness Codex).
+  Alasannya biaya: harness Codex mengarah ke model OpenAI, jadi tokennya
+  dibayar dari kredit sponsor OpenAI, bukan dari saldo cash. Agent berharness
+  pi modelnya keluarga Claude, yang tidak punya sponsor di akun ini.
 
 - **Model = agent.** Ganti perilaku "model" dengan mengganti instruksi
   agent-nya di AgentRun, atau buat agent baru lewat API/console lalu pakai
