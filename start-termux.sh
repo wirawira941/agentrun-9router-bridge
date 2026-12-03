@@ -12,7 +12,7 @@ if [ -z "$AGENTRUN_API_KEY" ]; then
   echo "  export AGENTRUN_API_KEY='...'"
   exit 1
 fi
-export AGENTRUN_AGENT_ID="${AGENTRUN_AGENT_ID:-w6ddef43eb4-riset-rilis-codex}"
+export AGENTRUN_AGENT_ID="${AGENTRUN_AGENT_ID:-w6ddef43eb4-asisten-codex}"
 export BRIDGE_HOST="${BRIDGE_HOST:-127.0.0.1}"
 export BRIDGE_PORT="${BRIDGE_PORT:-20200}"
 exec python3 bridge.py
